@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>トレンドニュース - 2026-12-04</title>
+    <style>
+        :root {
+            --bg: #f8f9fa;
+            --text: #1a1a2e;
+            --card: white;
+            --border: #e9ecef;
+            --accent: #3b82f6;
+            --success: #10b981;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #1a1a2e;
+                --text: #f0f0f0;
+                --card: #2a2a3e;
+                --border: #3a3a4e;
+                --accent: #60a5fa;
+                --success: #34d399;
+            }
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 0.8rem 1rem;
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .nav-link {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            white-space: nowrap;
+            transition: background-color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: box-shadow 0.3s ease;
+        }
+
+        section:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .overall-summary {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .overall-summary strong {
+            font-weight: 600;
+        }
+
+        .overall-summary h4 {
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .stats {
+            display: flex;
+            gap: 2rem;
+            justify-content: flex-start;
+        }
+
+        .stat {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .stat strong {
+            font-size: 1.4rem;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.4rem;
+            margin: 0;
+            flex: 1;
+        }
+
+        .badge {
+            display: inline-block;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .section-summary {
+            background: var(--bg);
+            padding: 1rem;
+            border-left: 4px solid var(--accent);
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .section-summary strong {
+            font-weight: 600;
+        }
+
+        .section-summary h4 {
+            margin-top: 0.8rem;
+            margin-bottom: 0.4rem;
+            font-size: 1rem;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .article-card {
+            display: block;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .article-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+            border-color: var(--accent);
+        }
+
+        .article-title {
+            display: block;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1rem;
+            line-height: 1.4;
+            margin-bottom: 0.8rem;
+            transition: color 0.2s ease;
+        }
+
+        .article-card:hover .article-title {
+            color: var(--success);
+            text-decoration: underline;
+        }
+
+        .article-summary {
+            font-size: 0.9rem;
+            color: var(--text);
+            opacity: 0.85;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📊 トレンドニュース</h1>
+        <p>2026-12-04</p>
+    </header>
+
+    <nav>
+        <a href="#0" class="nav-link">Hacker News</a><a href="#1" class="nav-link">Zenn</a><a href="#2" class="nav-link">Qiita</a><a href="#3" class="nav-link">Google News (IT)</a><a href="#4" class="nav-link">Google News (Business)</a><a href="#5" class="nav-link">Reddit / technology</a><a href="#6" class="nav-link">Reddit / business</a>
+    </nav>
+
+    <main>
+        
+        
+        <section id="0">
+            <div class="section-header">
+                <h2>Hacker News</h2>
+                <span class="badge" style="background-color: #ff6600;">🚀 Dev</span>
+            </div>
+            
+            <div class="articles-grid">
+                
+                <a href="https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html" target="_blank" class="article-card">
+                    <span class="article-title">How I almost found the eMudhra d=4 Private Key</span>
+                    
+                </a>
+                <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" class="article-card">
+                    <span class="article-title">Keeping HTTPS Connections Safe in Chrome</span>
+                    
+                </a>
+                <a href="https://www.timdbg.com/posts/dbgos-actor-model/" target="_blank" class="article-card">
+                    <span class="article-title">An OS with no threads: The Actor Model</span>
+                    
+                </a>
+                <a href="https://tornikeo.com/avoiding-embarrassment/" target="_blank" class="article-card">
+                    <span class="article-title">Avoiding embarrassment is getting expensive</span>
+                    
+                </a>
+                <a href="https://drawsolve.com/blog/building-with-ai" target="_blank" class="article-card">
+                    <span class="article-title">I quit big tech to build with AI</span>
+                    
+                </a>
+                <a href="https://github.com/memtest86plus/memtest86plus/releases/tag/v9.10" target="_blank" class="article-card">
+                    <span class="article-title">Memtest86+ v9.10 adds NUMA support for multi-socket servers</span>
+                    
+                </a>
+                <a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html" target="_blank" class="article-card">
+                    <span class="article-title">How far behind are open-weight models?</span>
+                    
+                </a>
+                <a href="https://www.superlogical.com/updates/rex-available-to-everyone" target="_blank" class="article-card">
+                    <span class="article-title">Rex is now available to everyone</span>
+                    
+                </a>
+                <a href="https://www.noemamag.com/intellectual-debt-after-generative-ai/" target="_blank" class="article-card">
+                    <span class="article-title">Intellectual Debt After Generative AI</span>
+                    
+                </a>
+                <a href="https://bexx.io/post/future-of-software-is-open-source/" target="_blank" class="article-card">
+                    <span class="article-title">Future of Software Is Open Source</span>
+                    
+                </a>
+            </div>
+        </section>
+        <section id="1">
+            <div class="section-header">
+                <h2>Zenn</h2>
+                <span class="badge" style="background-color: #3ea8ff;">📚 日本語Tech</span>
+            </div>
+            
+            <div class="articles-grid">
+                
+                <a href="https://zenn.dev/mixi/articles/6ac0b875241771" target="_blank" class="article-card">
+                    <span class="article-title">全社のゼロトラストプロキシとSSL VPNをCloudflare One（Cloudflare Zero Trust）に移行した話</span>
+                    
+                </a>
+                <a href="https://zenn.dev/ntk221/articles/7ee645d6176432" target="_blank" class="article-card">
+                    <span class="article-title">Pod のメモリについては requests = limits にしろって偉い人が言ってました</span>
+                    
+                </a>
+                <a href="https://zenn.dev/oukoda/articles/d3f7bfa8771698" target="_blank" class="article-card">
+                    <span class="article-title">マンションの屋上にStarlinkを置かせてもらった話</span>
+                    
+                </a>
+                <a href="https://zenn.dev/mkj/articles/deaf2850ac7e69" target="_blank" class="article-card">
+                    <span class="article-title">この一年、データサイエンスマネージャーの私の仕事はAIで大きく変わった</span>
+                    
+                </a>
+                <a href="https://zenn.dev/babyjob/articles/mackey0225-library-vulnerability-first-steps" target="_blank" class="article-card">
+                    <span class="article-title">「使っているライブラリで脆弱性あるみたいなんだけどどうする」から始める脆弱性対応</span>
+                    
+                </a>
+                <a href="https://zenn.dev/churadata/articles/f1d7b6de0ee52e" target="_blank" class="article-card">
+                    <span class="article-title">47年前のPCでLLM</span>
+                    
+                </a>
+                <a href="https://zenn.dev/dmmdata/articles/ml-engineer-one-year-in" target="_blank" class="article-card">
+                    <span class="article-title">機械学習エンジニアは「エンジニア」ではないかもしれない──配属1年で変わった、技術と成果への向き合い方</span>
+                    
+                </a>
+                <a href="https://zenn.dev/uzuraming/articles/31049cd841c436" target="_blank" class="article-card">
+                    <span class="article-title">RustでLaravel作んな、PHPで所有権作んぞ</span>
+                    
+                </a>
+                <a href="https://zenn.dev/tellernovel_inc/articles/nitro-ui-first-impression" target="_blank" class="article-card">
+                    <span class="article-title">NitroUIファーストインプレッション - Reactで書ける、ハイパフォーマンスなモバイルアプリのフレームワーク</span>
+                    
+                </a>
+                <a href="https://zenn.dev/google_cloud_jp/articles/antigravity-agent-swarm-part2" target="_blank" class="article-card">
+                    <span class="article-title">Antigravity で始めるエージェントスウォーム開発（後編）：12 時間ベンチマークと agy swarm playbook</span>
+                    
+                </a>
+            </div>
+        </section>
+        <section id="2">
+            <div class="section-header">
+                <h2>Qiita</h2>
+                <span class="badge" style="background-color: #55c500;">✏️ 日本語Tech</span>
+            </div>
+            
+            <div class="articles-grid">
+                
+                <a href="https://qiita.com/haihaikazuma/items/15622d5b1c64b9d8d689?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items" target="_blank" class="article-card">
+                    <span class="article-title">お前らが AI と書いた記事がクソつまらん理由。</span>
+                    
+                </a>
+                <a href="https://qiita.com/shouheitakai/items/f7516da21b414cf67f8f?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items" target="_blank" class="article-card">
+                    <span class="article-title">空気が重かったチームを、愚者のふりをして立て直した話</span>
+                    
+                </a>
+                <a href="https://qiita.com/tamura__246/items/2b402f8e4f9d6e16ac7a?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items" target="_blank" class="article-card">
+                    <span class="article-title">脆弱性だらけのWebアプリをつくって、35種類の攻撃手法の解説本を書いた話</span>
+                    
+                </a>
+                <a href="https://qiita.com/kitagawa_sapeet/items/3207d41202fabbd6e8e5?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items" target="_blank" class="article-card">
+                    <span class="article-title">技術書典21初出展レポート：コミケ勢が感じた違い、準備のコツ、受け取った熱量</span>
+                    
+                </a>
+                <a href="https://qiita.com/mu7kata/items/2e84ee85a2e1a7a0b5e0?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items" target="_blank" class="article-card">
+                    <span class="article-title">落とし穴にハマってわかった、開発生産性を測るときに気をつけたいこと</span>
+                    
+                </a>
+                <a href="https://qiita.com/systemi-taka/items/b442841ff61bd269ab3b?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items" target="_blank" class="article-card">
+                    <span class="article-title">あぁ、アドベントカレンダーを書かなくては</span>
+                    
+                </a>
+                <a href="https://qiita.com/Plath/items/4ded0e4b89e524ed9108?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items" target="_blank" class="article-card">
+                    <span class="article-title">『心理学でプロジェクトチームを考える』</span>
+                    
+                </a>
+                <a href="https://qiita.com/yoshimi0227/items/a44d0975cbe9bc6bb3a9?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items" target="_blank" class="article-card">
+                    <span class="article-title">M5Stack製ロボット スタックチャンに私専属のAWSコンサルタントになってもらいました</span>
+                    
+                </a>
+                <a href="https://qiita.com/WdknWdkn/items/abe1552f4b936299a1e8?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items" target="_blank" class="article-card">
+                    <span class="article-title">AI使いすぎてアホになってないか心配だった私の振り返り</span>
+                    
+                </a>
+                <a href="https://qiita.com/shahin0809/items/4dfccad3a722dd03914c?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items" target="_blank" class="article-card">
+                    <span class="article-title">モデル選びを自動化！VS Code 1.149 の Model router を GUI で作って、判断の点数を見てみた</span>
+                    
+                </a>
+            </div>
+        </section>
+        <section id="3">
+            <div class="section-header">
+                <h2>Google News (IT)</h2>
+                <span class="badge" style="background-color: #4285f4;">📰 ニュース</span>
+            </div>
+            
+            <div class="articles-grid">
+                
+                <a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE5tdEY1RjFKcGNCZzBMekVvV3owWnFjUGdldnNiLXo5aFRPY3YyT2NkOXlVVG1YMnY2Q3FFeDZ2ZklxM0xSVFZmRFg0LW1LeEFBUXlIWFhUcWNZTkc4ajlIedIBZkFVX3lxTFBfVW5YbUNsSUs2bmZxc2ZUaWdQcmtQUWNMSmFLdFpZcDBsZWZqZGpWdmdEb1dIN2hVWERhZ0lqeEdiWFYwN0tqTkMyS1FMZ1dLbHdoSUJTb0F5ZnZNU2VUUTV3MTBTQQ?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">テクノロジー大手、セキュリティー強化を緊急呼びかけ　AIが暗号技術を脅かす恐れめぐり - BBC</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE9uNGV2N3BiSkJ5SjZDMjdPVjlSaUJiVkxQT05feWQtc1RvV3hWdEMyb1lYQ21ya2NucmRPeFp1TVJXQjE4d21JbVd0RlE1VjhuaEJGVXBtak8yZW1Y?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">技術のGAC、世界をつなぐ（Tech GAC, Connecting the World）：2026年世界AI製造・電子機器博覧会（2026 Global Artificial Intelligence Manufacturing and Electronics Expo）でGACがスマート製造における世界水準の品質を披露 - 時事ドットコム</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE13UDVMYUdUQ3ZvclBxMFRxR3FiTDJUSk9yM0ROQXE5cHFNQzBnMEgtQV9IZmpyeTVWbWZWRm1FX0FMV0xUMVROd09xb0NULVQySkE?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">「無視してはいけない」 AI進化で現代の暗号に迫る脅威、最先端技術へ移行加速を IT大手が異例の声明 - CNN.co.jp</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE9kOVJUSG42dmFBUkwwV1VjNVpxanR1Q0JLZjNIWVZLdEVBRHc1MllyZU5venQ5cE5qZVY5bGJ2Sk9lMzdNbmxlTWNlb2FRZXc?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">Dexmal、大阪のロボネクスト2026で汎用AIロボットを披露 部品組み立てや物流の自動化に対応 - アットプレス</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxOcnYxUG1XX3huRUljaG5sd2N1U2JzVmlrUFVuUVJHV09ITjE4RUdEelc5OUktYkRBOC1zcl9kTG1MdlgtTEpUcFpZWURqVWQ1d2wzbVI5ZjZDX096TjZMRExabnN5Z3JYS1J6SjV2RWRLMFJVZEU5OEktVHBDZzVvbDBsaHdsWEdTVjZObVRzT1F3VjU3ZkgzN3RVX0txemVL?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">金融サービス業界におけるより安全に向けたテクノロジーの変化 - IBM</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5fZThDeDhGeE9IOERzWkc1MG1JV0JPZF9KWkRFaDl4YUpUcWl5VnJudV9rbS1yeEZoRndxSFl6YXhxNW1RRklXODk5ZVVIZlM0UE1jZWNCUjU4UQ?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">ENNOVI、中国に技術革新センターを開設、インド・チェンナイの製造拠点を拡張 - 上毛新聞電子版</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE9WU0NhRUdfbGJlSTRYRzlCNkRLQWhxQlRTS3FodEJUdW9YYU1kdGcxZVIwa3RaVWNvWHlFd0pJRFI0ZkU3QlNyU2loOVhGTVp4NE5Ham9VVENSTjFFaWY2dnRjMXpPa3B4?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">AIが画像のどこを見て判断したかを可視化、キオクシアが視覚認識の新技術を開発 - マイナビニュース</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE9wQ1VlV0ZjRU5lTkRUeWYwQ3VIUmVndFNmcEx5MU41ei1rXzg5bi1JT082TGFyYmNyXzA3LWdEYWFDYmZRa2hiZm5mOVBsUlg3b3ZrMWVEWFYwc0Zydlc5OEdlanNHTFRNNXh2Qk0wOVV5eFRs?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">台湾・信驊（Aspeed Technology）の11月売上高が21億台湾ドルに急増、13カ月連続で過去最高を更新、前年同月比1.5倍 - BigGo ファイナンス</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFByWGFKdHJMcFRVQnNQbERXdHZPeDYxSDE3aVZYWFljRjNfQXNldFJFelBsM2ZmME4zZDZ5RmlKZHNjVGZLMkQzUU0wMHJNS2lfZkw5TzhXZGpCZFE?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">ENNOVI Opens Technology Innovation Center in China and Expands Chennai Manufacturing Facility in India - 共同通信PRワイヤー</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMibEFVX3lxTFAzUmdkV01YVjMweTBTX1hCaGZ3cTdrNHZ1QTVtLWRDZXo0Z1JabXFobHpyYUdKMFRLay1ocUp2YWlWSG16ZlNZWDFHSGpFVHBJVzZ2TnFfTmwydEVsTVl5dUM4OE82ZTVnSXBWSg?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">ネット暗号技術にAIの脅威 米政府やテック8社、次世代型切り替え要請 - 日本経済新聞</span>
+                    
+                </a>
+            </div>
+        </section>
+        <section id="4">
+            <div class="section-header">
+                <h2>Google News (Business)</h2>
+                <span class="badge" style="background-color: #0f9d58;">💼 ビジネス</span>
+            </div>
+            
+            <div class="articles-grid">
+                
+                <a href="https://news.google.com/rss/articles/CBMiTEFVX3lxTE9vSXdqbmJXVWcxWS1mT0dlYTloejBFS24zd3lBWlFMaURVdUZXcW15UlUydDc2cnJGOTh3VHY2SFV1UVNqUjg4eFZKRGo?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">10～20年先の成長を創る土壌。富士ビジネス新本社「常盤橋ライブオフィス」の挑戦 - ダイヤモンド・オンライン</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9rVGk5bDBLRGVDZjVSYW9QTU9OSFF5WVZ4V2hiaHhPRUZVcFl2MXBRblNuTXY5anFaNzhfSWJ6QTM4Y0JZMGNUYUZ6ZG5VZ0Y5VVhBQnRUQ01LTVh3UmFMRnBYbkpBeDA?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">［新連載］日本製鉄・橋本CEO 執念のUSスチール買収交渉で生きた「教養」 - 日経ビジネス電子版</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxNRTBXRC1oTnR0d2hUVl92VWJOdmpUSUN4OFM3ckZHRDhRY3pwaEswblV0U2c4ektUS0hRVHhnYVJPZ3Z0eThrN3A0MFVlNzVjTkRqLXlFZ1cxZ2stY09iNTRJdlVrMWgxSUtPcURBRkQtVHhCeG1tZ3FzMVQzTTlrTFhVb29DQThPVXdSbHZ6U0owdVdtZS1uejNBU05rYzAtaUMyeWNsTk9rRzdlSXFJTWY5Y0tzakU?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">エヌビディアCEO、中国への「密輸ない」から一転、密輸を否定せず…下院議会証言で判明した3つの新事実 - Business Insider Japan</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE45RlNpLXdCR2E4b2oyMEM5dTRnaWlMVG0wMU1LX1JzUnMzcW1Baks5SlF5TWF6NW5Zbk8takZxR0Q1UVJDNTVoZS1zelU5Z0h2RDdPTXZXbDRmaGJWUWpNM05QN2hVZGE1VFpmSHdwaldIb2hsZmtJZFdRN1hZSVE?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">インフレとAIの荒波のなかでも、スモールビジネスの経営者たちが先行きを楽観視している3つの理由（海外） - Yahoo!ニュース</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMibkFVX3lxTE5GRWg3di0xcGQybWctSnNmSnNpamg4Rm1pUmdFZm1JUXBVV3Zfc0NEaUpZbmhCWGdlZURsNHhka2NLRXJOYVdnT0VSVTh0bThPSmM4VmNPYk5oYzZkS2VGV2xNWXNBa2hwc3lLRTh3?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">ジェトロ、東京でアイダホ州のビジネスセミナーを開催、半導体産業の集積や人材育成を紹介 - ジェトロ（日本貿易振興機構）</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiggFBVV95cUxQTGU0T2hwZWVJcEdFRkFUMGFtWGdzTlBORzRpWnRCR1BOQ0VGellVRVJvbk9aNWFZeWcycVFtLWF1ZkZkanJSVG15blpDSnFiamFTMWxtTk1haEZtcFB1cEZFZkNGcjZLakQ4NWxHVDU0V2ZIQXdWTmhTcC1pUldXc0VB0gGHAUFVX3lxTFBhZmNwTHBpYUNlZGtORm5UY3JNRGxZTmtHUmRJMUg4NVdSOFRHd2t5dFdKVlltcEFWUVl1bGRMYW10LTYwQjZvRFpnMzdwTUdiRUtHaUxram1tY3pkN0tTTFhZRXNLOG9tUjd6dy1wRHJ2bldyOGlBLU9UUmlzYjgwT0xrNFhoOA?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">アングル：米株「23／5」開始、悩みの種とビジネスチャンス　終日取引は目前か - ｄメニューニュース</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5lWElXUjRCekp2NHFCUTZiN2NLWGIzN01qX0xxZU5lYVI2SlYtQW81SzFOUTBoUVZ4MXZ6UjRGVHhDZWF1Sld5Ti1LZHRmanlTNHZTS0drdHZuOEVOUkU1MlRVT3Z0TWs?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">「立役者になれているか」 トップはビジョンを自らに問い続けるべきだ - 日経ビジネス電子版</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMib0FVX3lxTFBRSXduMjdnRy1SaFp3UVlQMWg0dzBybVozTWc1bW4wVzBubkRzcU9jNk0xUm1mZkxqOHBCdnZ3bGRDbVBlcG5uRV9xWmpYQmcyR1NSWFhDWUJpU1N0ekxxbTczNVI0OGFVVGlLR19UTQ?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">ついに全国制覇「カラオケまねきねこ」 資金難、コロナ禍乗り越えた秘密 - 日経ビジネス電子版</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE94cnhuY1pEczZnSzhjSlQ1dW9RWXAwa3NpZnh1bWtoZjBLbjg3MGdPODdlMm5iM1JkMFRHMVJnbzVtX1cyZDF3WTlzbXZlcWtTY2hoSGZyeXB2Ry1POGNYRU9aU2lXM1E?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">後継者不在13万社 変わる事業承継の手法とM＆Aの光と影 - 日経ビジネス電子版</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE1QdkdKRnZrdVlrbVBIWDl4Rm9Yd2FYWjNra1FkMVNDX3lHV25GWFpQcDN2eGsxX2lBejd3WlNsVnlFZGl2em94a05qcXlNWXc2Wmhya3pzNkRiQjRIN1BJNjVfS1RPdzZCbmN1Yg?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">学生目線でビジネスアイデア評価 岐阜県大垣市でギフコンバレー - 日本経済新聞</span>
+                    
+                </a>
+            </div>
+        </section>
+        <section id="5">
+            <div class="section-header">
+                <h2>Reddit / technology</h2>
+                <span class="badge" style="background-color: #ff4500;">💬 Community</span>
+            </div>
+            
+            <div class="articles-grid">
+                
+            </div>
+        </section>
+        <section id="6">
+            <div class="section-header">
+                <h2>Reddit / business</h2>
+                <span class="badge" style="background-color: #ff4500;">💬 Community</span>
+            </div>
+            
+            <div class="articles-grid">
+                
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>生成: 2026-12-04 11:28:14 | API: CLAUDE</p>
+    </footer>
+</body>
+</html>
