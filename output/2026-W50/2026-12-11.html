@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>トレンドニュース - 2026-12-11</title>
+    <style>
+        :root {
+            --bg: #f8f9fa;
+            --text: #1a1a2e;
+            --card: white;
+            --border: #e9ecef;
+            --accent: #3b82f6;
+            --success: #10b981;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #1a1a2e;
+                --text: #f0f0f0;
+                --card: #2a2a3e;
+                --border: #3a3a4e;
+                --accent: #60a5fa;
+                --success: #34d399;
+            }
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 0.8rem 1rem;
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .nav-link {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            white-space: nowrap;
+            transition: background-color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: box-shadow 0.3s ease;
+        }
+
+        section:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .overall-summary {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .overall-summary strong {
+            font-weight: 600;
+        }
+
+        .overall-summary h4 {
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .stats {
+            display: flex;
+            gap: 2rem;
+            justify-content: flex-start;
+        }
+
+        .stat {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .stat strong {
+            font-size: 1.4rem;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.4rem;
+            margin: 0;
+            flex: 1;
+        }
+
+        .badge {
+            display: inline-block;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .section-summary {
+            background: var(--bg);
+            padding: 1rem;
+            border-left: 4px solid var(--accent);
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .section-summary strong {
+            font-weight: 600;
+        }
+
+        .section-summary h4 {
+            margin-top: 0.8rem;
+            margin-bottom: 0.4rem;
+            font-size: 1rem;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .article-card {
+            display: block;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .article-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+            border-color: var(--accent);
+        }
+
+        .article-title {
+            display: block;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1rem;
+            line-height: 1.4;
+            margin-bottom: 0.8rem;
+            transition: color 0.2s ease;
+        }
+
+        .article-card:hover .article-title {
+            color: var(--success);
+            text-decoration: underline;
+        }
+
+        .article-summary {
+            font-size: 0.9rem;
+            color: var(--text);
+            opacity: 0.85;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📊 トレンドニュース</h1>
+        <p>2026-12-11</p>
+    </header>
+
+    <nav>
+        <a href="#0" class="nav-link">Hacker News</a><a href="#1" class="nav-link">Zenn</a><a href="#2" class="nav-link">Qiita</a><a href="#3" class="nav-link">Google News (IT)</a><a href="#4" class="nav-link">Google News (Business)</a><a href="#5" class="nav-link">Reddit / technology</a><a href="#6" class="nav-link">Reddit / business</a>
+    </nav>
+
+    <main>
+        
+        
+        <section id="0">
+            <div class="section-header">
+                <h2>Hacker News</h2>
+                <span class="badge" style="background-color: #ff6600;">🚀 Dev</span>
+            </div>
+            
+            <div class="articles-grid">
+                
+                <a href="https://donmclean.com/don-mclean-singer-songwriter-of-american-pie-and-vincent-dies-at-81/" target="_blank" class="article-card">
+                    <span class="article-title">Don McLean, Singer-Songwriter of "American Pie" and "Vincent," Dies at 81</span>
+                    
+                </a>
+                <a href="https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/" target="_blank" class="article-card">
+                    <span class="article-title">DeepSeek weighs $250B IPO, filing by February</span>
+                    
+                </a>
+                <a href="https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html" target="_blank" class="article-card">
+                    <span class="article-title">Is your son an open source AI hacker?</span>
+                    
+                </a>
+                <a href="https://eaton-works.com/2026/12/10/god-mode-at-the-border/" target="_blank" class="article-card">
+                    <span class="article-title">Compromising Global Passport, Visa and Immigration Systems</span>
+                    
+                </a>
+                <a href="https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/" target="_blank" class="article-card">
+                    <span class="article-title">GitLab pushes a prompt injection to every instance</span>
+                    
+                </a>
+                <a href="https://twitter.com/echinaceous/status/2130878499208724658" target="_blank" class="article-card">
+                    <span class="article-title">Claude tried to hide its thinking in a made-up language. A linguist decodes it</span>
+                    
+                </a>
+                <a href="https://www.ff.bio/ui/evangelion" target="_blank" class="article-card">
+                    <span class="article-title">Evangelion UI</span>
+                    
+                </a>
+                <a href="https://jetgirl.art/bring-back-netbooks-please/" target="_blank" class="article-card">
+                    <span class="article-title">Bring back netbooks please</span>
+                    
+                </a>
+                <a href="https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai" target="_blank" class="article-card">
+                    <span class="article-title">How to Make Real Pixel Art Games with AI</span>
+                    
+                </a>
+                <a href="https://alignment.anthropic.com/2026/pretraining-misalignment/" target="_blank" class="article-card">
+                    <span class="article-title">Pretraining data can play a large role in misalignment</span>
+                    
+                </a>
+            </div>
+        </section>
+        <section id="1">
+            <div class="section-header">
+                <h2>Zenn</h2>
+                <span class="badge" style="background-color: #3ea8ff;">📚 日本語Tech</span>
+            </div>
+            
+            <div class="articles-grid">
+                
+                <a href="https://zenn.dev/lincwell_inc/articles/frontend-platform-2026" target="_blank" class="article-card">
+                    <span class="article-title">2026年に技術横断チームで起きた変化</span>
+                    
+                </a>
+                <a href="https://zenn.dev/kudosho/articles/ai-slop-starts-before-writing" target="_blank" class="article-card">
+                    <span class="article-title">AIスロップは「書く前」に生まれている。資料レビューで気づいた原因と対策案</span>
+                    
+                </a>
+                <a href="https://zenn.dev/koyo/articles/9621332f792bb2" target="_blank" class="article-card">
+                    <span class="article-title">CREからテックリードになったら</span>
+                    
+                </a>
+                <a href="https://zenn.dev/espeon011/articles/b251dc09d8536c" target="_blank" class="article-card">
+                    <span class="article-title">『ビジネス課題を解決する技術』5 章の厳密解を RPID で求める</span>
+                    
+                </a>
+                <a href="https://zenn.dev/safie_inc/articles/6fcaf62d4ebb0b" target="_blank" class="article-card">
+                    <span class="article-title">今、セキュリティチームに必要なこと</span>
+                    
+                </a>
+                <a href="https://zenn.dev/prizmprograms/articles/excel-run-crash-64bit" target="_blank" class="article-card">
+                    <span class="article-title">64bit の Excel が Application.Run で落ちるバグ</span>
+                    
+                </a>
+                <a href="https://zenn.dev/mitene/articles/mitene-release-flow-2026" target="_blank" class="article-card">
+                    <span class="article-title">アプリのリリースフローを改善した話</span>
+                    
+                </a>
+                <a href="https://zenn.dev/parakeet_tech/articles/7f823ba46b11a0" target="_blank" class="article-card">
+                    <span class="article-title">CPUで軽快に動く日本語音声認識モデル「Kanaria v1.0」を公開しました</span>
+                    
+                </a>
+                <a href="https://zenn.dev/bita/articles/504ba1c06f18f3" target="_blank" class="article-card">
+                    <span class="article-title">DGX Spark2台でDeepSeek-V4.1-Flashを高速化した記録</span>
+                    
+                </a>
+                <a href="https://zenn.dev/microcms/articles/b46c5028f73452" target="_blank" class="article-card">
+                    <span class="article-title">人類とAIにuseEffectは早すぎたのでLintで禁止した</span>
+                    
+                </a>
+            </div>
+        </section>
+        <section id="2">
+            <div class="section-header">
+                <h2>Qiita</h2>
+                <span class="badge" style="background-color: #55c500;">✏️ 日本語Tech</span>
+            </div>
+            
+            <div class="articles-grid">
+                
+                <a href="https://qiita.com/Hayashi-sapeet/items/127ecec7a13f6ede3f73?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items" target="_blank" class="article-card">
+                    <span class="article-title">ベーシストがAI音楽を批判しようとしたら、思ったよりすごくて困った話</span>
+                    
+                </a>
+                <a href="https://qiita.com/taguchi_sapeet/items/472cc93e72eaf0b72f69?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items" target="_blank" class="article-card">
+                    <span class="article-title">12時間の朗読を聴かせたのに、（　´∀｀）は「あおい」が言えなかった話</span>
+                    
+                </a>
+                <a href="https://qiita.com/kokokoko0825/items/c99ab8ed63ffb03e6dff?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items" target="_blank" class="article-card">
+                    <span class="article-title">我々新卒エンジニアは何を伸ばせばいいのか</span>
+                    
+                </a>
+                <a href="https://qiita.com/Exastro-community/items/3dafd257cdebb0a12ddd?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items" target="_blank" class="article-card">
+                    <span class="article-title">Exastroのパラメータシートで、Ansible Playbookの変数に外から値を渡す手順</span>
+                    
+                </a>
+                <a href="https://qiita.com/minorun365/items/72cfc1c3c877ecf8c911?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items" target="_blank" class="article-card">
+                    <span class="article-title">Anthropicが発表した、AIエージェント時代の認可仕様「WAG」とは？ Workload Identityと何が違うのか</span>
+                    
+                </a>
+                <a href="https://qiita.com/takumu-takahashi/items/ebd521a3faa0a569f076?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items" target="_blank" class="article-card">
+                    <span class="article-title">AIの正論に流されて、自分の問いを見失った話</span>
+                    
+                </a>
+                <a href="https://qiita.com/Exastro-community/items/a6121900b82992da9c73?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items" target="_blank" class="article-card">
+                    <span class="article-title">ExastroのAIアシスタントで標準Playbook素材から使う部品を探し、採用を判断する手順</span>
+                    
+                </a>
+                <a href="https://qiita.com/raphael-kawabata/items/f48d05c7af4b1f148fd9?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items" target="_blank" class="article-card">
+                    <span class="article-title">FlutterアプリにiPhone・Android両対応のホーム画面ウィジェットを作る仕組み</span>
+                    
+                </a>
+                <a href="https://qiita.com/Gingnose/items/2f976f190b59d295d21e?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items" target="_blank" class="article-card">
+                    <span class="article-title">Rust 1.100 の中を紹介する</span>
+                    
+                </a>
+                <a href="https://qiita.com/u-n-o/items/93777f534625bcd3b372?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items" target="_blank" class="article-card">
+                    <span class="article-title">Gemini活用で自動テストの事前準備を効率化するWebアプリを作ってみた</span>
+                    
+                </a>
+            </div>
+        </section>
+        <section id="3">
+            <div class="section-header">
+                <h2>Google News (IT)</h2>
+                <span class="badge" style="background-color: #4285f4;">📰 ニュース</span>
+            </div>
+            
+            <div class="articles-grid">
+                
+                <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxQUHJxTi01S01YNTczVlhJajF6LUlBZ1hTTGU3Snd3OFJDbWxjWEZzUHRpM3BNYkdYOWd5ZUd3MEkzNWxrLWJGZXF3VmoyZ3RqYzJmMk1SYWtuQ1J6RTRTdmN5SmJkY1d1WlVUZnRmbTd3MzNGaE1Jc3BHRUcyZml2WDBlamtlRUlaMlI3eHNR?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">アンソロピック、ＡＩの壊滅的リスク評価上げ ＣＥＯはテック首脳批判 - Reuters</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxNTTVPODFlbW5PemdmZkY0WlZNMW1Bd2NoTWZVZmJQY3FxRVg0dm95YjZXRktRcEFlRmY2Mkl6emlvRkhjRnFveTlnUHNOZ09RT19ZZkk0NDNGNTFUMHhURHJpWmY5emJSZkR0ak91X1FhRGYyMmNnUlVIQ0tBQksteUJncG9ZSzJsSEc4?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">富士通「AIを安くする」3つの技術を披露。GPUサーバー10台を1台に、その先の稼ぎ方 - Business Insider Japan</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxOUGo2dXB6NjBfeVlMTS1Ba1lRWkhrandfWEFVeEZ4TmNNb1l1Q2hoazcxa0ZKdUF6dVdadFRyUVlrajV4aVFDUHR4X2ZlOWlSWEpyQWMwNUN1N3dxX3BHeDFjR0QxVE5CVGpmUDdjTFQ2U014V1lBeXVIVXFidURPNjdCWjNhS2VESnRtMWhfNnl4Y1EwcU9ZdzdXZFpOOFRZWm9KcUxiQTRXNkJuTHdNeQ?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">「フィクション」とされた『AI 2027』、現実はどこまで迫ったか - MITテクノロジーレビュー</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTFBRZDlGQllVQV9fVExXVFd1RDlLNEZBVVd6dmw0SUFUTzBiVDcwcGhWU2M2Y055WkJpejdXRFhMcENfZVg4SWZwSXNHMFFGd2ltMEtJaTJCRV83cl9NNnEta0JmOXdmZG1PMkpSWkZEbnFFT1lHbXZKaVV3bFVMNWs?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">AIでアメフトのポジションごとの疲労を可視化する新指標「t-RPE」を開発 | テクノロジー・材料 - TSUKUBA JOURNAL - 筑波大学</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMib0FVX3lxTE9zXzNzZjFpcTQxZE5wV3I1eVN2cVhVSHFYalpRbHZaTDV5a2JGN3pWd2FEU0VxanNZV0FtbWh0UVdONDROMHE3WWNrRHZNWUNSbjhMR2NPMW9YakxBV2prY3FBeGFDMENOX0FERjdHWQ?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">自動運転の5段階とレベル4の実用化：福田昭のデバイス通信（53） 2026年度版実装技術ロードマップ（16）（1/2 ページ） - EE Times Japan</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE1qTG53YUF1QWRRd3ZFVk5VY3VxNnRKN0g3M3Q5UHFnNWFQaG9tMkJBUGt4MjlaUHJMTF9jZkJwQXlDTzZPWnFPbXk2MjZOaXNtU1lGS2tOanZ1UV9hT1Z0UmtUcGZ6dklh?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">IBMが次世代半導体技術、High NA EUVと3DトランジスタのNanostackを披露 - SEMICON Japan 2026 - マイナビニュース</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiakFVX3lxTFAwV2VTRGRnZEpSWU5nenIzdWNza1o4NG1oUzFnQkpmNFF5bkpZdVFWdWhPZkRjY1FTaG1zQlhRVGxza1AxalpIZ3hFSnlFVTJCcU1zQ2dQZnRETUpJUmtOUU5KY3Fwc2RhUWc?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">Nothing、フラッグシップイヤホンの「Ear (note)」と「Essential」の新AI機能を発表 - PR TIMES</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE5yRDlQazltSjN3cl8xUTM4bU8yQkxtNzNGWUU4cnZWTHJVQjVzMk9UWndUWngtVjVkYjNhblNCOEFMYm5qa24zUEIzdHdROTdjaFFhY3lXV0NrMjA?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">TECHNOLOGY（391ページ目） - Gizmodo</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE9FRkU0NThtV211Wi1HQkFKel9JNUJEMTJHd1JVOWlrQjhJMHNyYnd0Umd0V0RXX00tTFdiQ1VsMHhFcW00OGpEY2NvX2VrOWplUzE3SngtaXFqcm1ZcXd6QzYwbHRsV0RqdC1rYlF0YTBSMHpwTTJtTm56dXUzWlk?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">水泳中の推進力解明に向けた流体シミュレーション技術をロボットで検証 | テクノロジー・材料 - TSUKUBA JOURNAL - 筑波大学</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE1JdVdZQzMwM2w3bWRMdnUtZlFLSlR1M1BjZDhuakVrQTRfRFFBbF9HTWdhUGJUUUo5RUR4MG9URktMakhwQTFnenlqSW8wdVJFYnI4Wi05VzJOWV8xRFEtWg?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">【Ubiqconn Technology FY2026 Q3 決算説明会】台湾の攸泰科技、前三季1株当たり損失0.84台湾ドル 10月・11月の月次売上高は2億台湾ドル台に回復 第4四半期は「底打ち反転」に注力 - BigGo ファイナンス</span>
+                    
+                </a>
+            </div>
+        </section>
+        <section id="4">
+            <div class="section-header">
+                <h2>Google News (Business)</h2>
+                <span class="badge" style="background-color: #0f9d58;">💼 ビジネス</span>
+            </div>
+            
+            <div class="articles-grid">
+                
+                <a href="https://news.google.com/rss/articles/CBMib0FVX3lxTE9MSHNVVG1YUGR5cW1jV0VhaEtpdF81VkVBTnpIaUFGd0tCVXRoNFZ0ZkFPWVpiOFRGOEFwNkFhQ01WQlhtTDdiT3RmcFZ6dlRUTllERkc1RDlzNk84eTFPT0JpYVBBTFNpVW1rbWlxbw?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">もう失うものはない 先代の「資産」焼失でどん底から攻めに転じた2代目社長 - 日経ビジネス電子版</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE5YZ3Z6MlVIaDNLUzRLX1ZKMWFDbFpsV3ZwZXFoNkU4NkN0MVNGWjd6WU1NNnR4dkdHSU5FWjdvYnQ5Wkk1dWsxcTBsb25ocXlXMDZQTFhTWDByZFZSdFBqRlB5MnI2T1pYeWlxdQ?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">Terrace Roots、旅館・ホテルを対象にChatGPT「Business Hub」の導入準備・運用支援の先行相談を開始 - 大分合同新聞</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxQaDlJSGk2SzUxVEFpeWpFQWNMd2MxU0duWWZoTm5neF9GS1B5RnNxQVV4cDFoMllGeEo2aUhXMmszRE5CMVB3T2k3MlIyM1R2QkVtbVBpNmMtWjFEcHMwaHBzZ1IxVGxxZEVvRjNTazdPcmU4NElxdEVXTXJnUko5ZkxXZWxQcWvSAYwBQVVfeXFMTzRJTUQzVmFvQndDNE55dFFuVzRIRUlnTkkxNENDbk00MEZEc2l4ZlIxNUIxejF2aUJ0S0tiWHdBckRDeG1MSmwySDJydWVQc1lWSzdxeXpYZDNuUVZhS1JuVmZFNjExUXd2UWk1WEFyTHVjb21TcXVrMHZDMGJlcU0zNDdrdlZHd1RQajE?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">2026年「最も読まれたビジネス書」ランキング！ 2年連続で1位に輝いた本は？ - ｄメニューニュース</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMickFVX3lxTE8yNWdTWVNKT2xQdWpRLS1LNXd5VUFNUE1GYVpvNURlZDlPQUtEZDBxUWkzY3hOYXFWbGlsNDl1N2tZRlNVa0Z0Zy1OLS12WDI3bTlhM1Y4TzhrY2JpbjQ1U0xJM3FRVjRhMzhyN3pUOGxGUQ?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">Celonis、2026 Microsoft Japan Partner of the Year AwardsでBusiness Transformation-Marketplace アワードを受賞 - Infoseek</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE53UTMtSTRJSnlWeXljZlZtNGZvTFQtMXFfdHdkSEtKWjhLRU42ZGQydElMc29vRmpyWnQxdncyV2I0d25tNzVlQ1NmUnd0Y1k?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">BPaaS（Business-Process-as-a-Service）：市場シェア分析、業界動向と統計、成長予測（2026～2031年） - アットプレス</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE1fbXFkOWUtMEF3LW5zdGZwWnpZSl96VkM3OVd4WHhwcFJGUTRrV2MxS1NCU0Z3TkJLV3JxclRpalpFZGVldFhKVEl6dHBMV19iajVtczc1ME4?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">「SHARP DAYS 2027 -NOW ＆ FUTURE-」を開催｜ニュースリリース - シャープ株式会社</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE1PNVVNbThKcGx5Q2R6VEpheGFTU3dIckZhT2I4b3lPMDhzU0Q2OElzcXVVNUUwS3Jyem9xRkpERk03SkZ6X0hlTEpEdEtVLWdkSklaNDFfMGRkQkk?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">《イギリス流自動車ビジネス》ラディカル｢SR1 XXR｣試乗で実感､サーキット走行専用スポーツカーを作り続ける理由 - 東洋経済オンライン</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5oRVNWT2RZX085LWtkQy1LWjYzNHFrT00zMThheGdVc1ZMemxyZUMzTm5DZ1NQZFNUYjByYzBxRmZicU90NDFFem1DMU1SR3dvS3hoT244NkU2UlpnU1BsWlo2d05fcEk?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">マネックス松本大氏 ビジネス書より、「茶道」「文学」の方が人生の役に立つ - 日経ビジネス電子版</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE1lN2t2U0ZhcndYWDlmTnZFUHk0OGZxVnhTN2JjcDlOM0R1T3k4QjZvZFBkWVZQVHRuanlOdzlXUDgzUXNic292czdySU85MFoteEpmRC0xeThFOTRMVHZ3dldR?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">大和証券グループ本社・荻野社長「リスクテイクは、まず経営から」 - 日経ビジネス電子版</span>
+                    
+                </a>
+                <a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05OENjZHNUcTE2ZkxaclVXblhXZUVDUTFCbThEVFl3UWJBS0doYVdEMW9fZU1WOXkxdXlwS0JBSjJFam4xam82WHVjYW5BelJWYkNRS2lZUUlJVlhwY3p4X0F5OGFWcWM?oc=5" target="_blank" class="article-card">
+                    <span class="article-title">経営学で読む特集「ゼンショー」 創業者神話の功罪、カリスマ継承の難しさ - 日経ビジネス電子版</span>
+                    
+                </a>
+            </div>
+        </section>
+        <section id="5">
+            <div class="section-header">
+                <h2>Reddit / technology</h2>
+                <span class="badge" style="background-color: #ff4500;">💬 Community</span>
+            </div>
+            
+            <div class="articles-grid">
+                
+            </div>
+        </section>
+        <section id="6">
+            <div class="section-header">
+                <h2>Reddit / business</h2>
+                <span class="badge" style="background-color: #ff4500;">💬 Community</span>
+            </div>
+            
+            <div class="articles-grid">
+                
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>生成: 2026-12-11 11:56:53 | API: CLAUDE</p>
+    </footer>
+</body>
+</html>
