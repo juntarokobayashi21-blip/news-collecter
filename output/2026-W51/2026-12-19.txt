@@ -1,0 +1,119 @@
+============================================================
+  トレンドニュース - 2026-12-19
+============================================================
+
+【Hacker News】
+  1. Three bugs in Anthropic's verified Rattle parser
+     https://modulovalue.com/blog/bugs-in-a-verified-parser/
+  2. Anna's Archive Torrent Swarm Triage
+     https://project-elyx.github.io/ATor/
+  3. Muse Glimmer 1.5
+     https://dev.meta.ai/models/muse-glimmer
+  4. Redis confirms GitHub breach: Hijacked accounts hit signing key
+     https://knoxcall.com/blog/article/redis-github-breach-package-signing-key
+  5. New versions of CockroachDB are going to be closed source
+     https://www.cockroachlabs.com/blog/source-code-protection/
+  6. Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)
+     https://github.com/V3sr/chonk.cpp
+  7. Muse Video 2
+     https://dev.meta.ai/models/muse-video
+  8. Swarmholler: Search Anna's Archive and other book and paper catalogs offline
+     https://github.com/emberian/swarmholler
+  9. Cyberpunk 2077 playable at 70fps on Linux on M5 Max MacBook
+     https://weirdware.io/aurora/cyberpunk-performance.html
+  10. Bongo Cat
+     https://bongo.cat/
+
+【Zenn】
+  1. Rustでホットリロードを実現する仕組みを追う
+     https://zenn.dev/uniquevision/articles/e1509097c79e8d
+  2. エンジニアのLean入門ガイド ─ AIが書いたコードの正しさを、どうやって確かめる？
+     https://zenn.dev/karamage/books/bd6fad78f81c42
+  3. Claude Code Projectsにすべての作業を移して、ターミナルでClaude Codeを起動しなくなった
+     https://zenn.dev/atamaplus/articles/04f7cca0ef37b0
+  4. AI駆動開発の認知負荷を下げるために自分がやっている工夫
+     https://zenn.dev/choimake/articles/ai-dev-cognitive-load-tips
+  5. ECS Fargate の踏み台に移行した話
+     https://zenn.dev/levtech/articles/99358abbdbb87f
+  6. 大規模言語モデル(Noetra-226B-A20)の開発：事後学習と生成の高速化
+     https://zenn.dev/noetra_techblog/articles/090c0938ed32b7
+  7. 大規模言語モデル(Noetra-110B)の開発：事前学習と長いコンテキストへの対応
+     https://zenn.dev/noetra_techblog/articles/8636c4606ff271
+  8. 「お前のそれは絶対に売れない」個人開発をリリースしたら営業職の友達に2時間説教された話
+     https://zenn.dev/yu_yukk_y/articles/9905be6b8956ef
+  9. 入社 2 か月、AI 駆動開発の認知負荷とどう付き合ってきたか
+     https://zenn.dev/hacobu/articles/a072cd829f43cd
+  10. Cloudflare Workers の OIDC Bindings を試してみる
+     https://zenn.dev/mierune/articles/cloudflare-workers-oidc-bindings
+
+【Qiita】
+  1. 食物アレルギーで外食に困ったのでサービスを作ったが、リスクが大きそうで公開を躊躇した話
+     https://qiita.com/nagatsuka_sapeet/items/2e3a47da2b8a4e62ed55?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items
+  2. シマウマってバーコードリーダーで読み取れるのでは...?
+     https://qiita.com/oyashimi_c/items/82b7c66f88d19788bbb9?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items
+  3. ExastroのAIアシスタントでパラメータシートを作成し、Ansible Playbookの変数連携から実行までを行う手順
+     https://qiita.com/Exastro-community/items/22f21fe6073b5d27c0ac?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items
+  4. 競馬予測モデルを作ったけど、オッズが強すぎる。昔からこんなに当たってたのか、JRAの40年分を調べてみた
+     https://qiita.com/KiNShiR/items/f924218f8d7de641f67d?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items
+  5. Copilot のクラウドセッションに、自分の skills / custom agents を持ち込めるようになった！使い方と設定方法まとめ
+     https://qiita.com/shahin0809/items/f24231fe7a023a9d219e?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items
+  6. ツムツムスコア上限エラーの原因を振り返る【32bit整数の上限】
+     https://qiita.com/mizumu/items/ede402d5f595f61a943b?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items
+  7. GitHub Copilot app の MCP Apps を試す：図・PR フォーム・自作チャートを会話の中で触った
+     https://qiita.com/shahin0809/items/6262192e6b4788ef0fd4?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items
+  8. Sakana AIは3大AIの海で流れを変えるか ── Sakana CodeをClaude Codeと比べてみた
+     https://qiita.com/ryunosukefujie/items/51f4e798facae607d3b2?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items
+  9. 今すぐLeanを使ってください
+     https://qiita.com/grandchildrice/items/d68fe6425f285f78b738?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items
+  10. Exastroでパラメータだけ差し替えて同じジョブを再実行する手順：設定値が変わってもジョブは作り直さない
+     https://qiita.com/Exastro-community/items/85e7ce661d3954a606c7?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items
+
+【Google News (IT)】
+  1. ｢WELL-BEING TECHNOLOGY」にて、村下副学長（教授）が基調講演を行いました - 弘前大学
+     https://news.google.com/rss/articles/CBMiTEFVX3lxTFBUYUZQYkY5SXZxandoblpKREN3Vk9xM3lSd0FXNGxHdnF4c1VkMjVkck5NMmdkdHJJQTlYUFludEZlQnlpMmZUdkloZjA?oc=5
+  2. 最近のトヨタ｜トヨタの技術開発の現在地 「技術IR」ロボティクス編 - トヨタイムズ
+     https://news.google.com/rss/articles/CBMic0FVX3lxTE1fQzExMnp2eDBheno4NFpTQ2FXNnFwcklFNC0zRlRZdDhSbmdOV2NzMUFYTkw2dC1GbDJHWmVDVVpmSnFFdDF1RW1kTmhvOThKSVRiejhGQkwyTEVOZzlpbEF3RnN3cUZxYjdUVy1CNkVIWXc?oc=5
+  3. トヨタの技術開発の現在地「技術IR」 | コーポレート | グローバルニュースルーム | トヨタ自動車株式会社 公式企業サイト - トヨタ自動車
+     https://news.google.com/rss/articles/CBMiaEFVX3lxTE1qRlE2Y2h2N3B4WkV0cHNtUi1pZzBNcDFQX1d4bkZRSl9ER0pZVVZ2bUY2UVQxMG1MRzl6WkVRMVMyRlpGS19tSzAyS3dhZGI1NU9Ud3RlSmhqUTF1c0VCbVJmTTAxVktv?oc=5
+  4. Trump Media & Technology Group tokenized stock (xStock)（DJTx）価格・チャート・時価総額 - CoinMarketCap
+     https://news.google.com/rss/articles/CBMilwFBVV95cUxNQmg4VnpYeHVRWmxXeEdFYVRzaFBoU2s3XzJRSnJDa1ZQMk1rX3JfVzdqYjBZUDVpanVFdW9ZdGg5RFBzZmwzTlZ5SDBvZENEYkUybDgycjQ1RHIzY2VBMGk2eC1OZC1iMVRJWTgzcGdYUjBORDVVQXpYUGJlOXp3OEo3d2dJWE5zVzBNQ29xWmN3MGFaaEtN?oc=5
+  5. 「WELL-BEING TECHNOLOGY」に展示コンテンツを出展し、セミナーへ登壇します | 2026年 | お知らせ - 株式会社丹青社
+     https://news.google.com/rss/articles/CBMiY0FVX3lxTFA3aFNvRlRvMzA5bEpsRFNkalJrczVTdFJWVi1sZS1ZaU5jQlNYV2FBcHlXMHBEalBUN0NlVVEtRzRheko3OXhVY1VIc0dOZEZMZi1OTkZwSHRoVHdRWkxfbnhTSQ?oc=5
+  6. AIの10年、石山洸氏らが「答え合わせ」 記念番組を公開 - MITテクノロジーレビュー
+     https://news.google.com/rss/articles/CBMidkFVX3lxTFBoeS1iX0xPN25FMHNZMWhwNzlRUDAwQWd3TEtJQmJJYW45djA1NmR3RUtRQWJPSmE1NTJndW16eVhtRHlrbl9rS0hfeC1UM2I2ekNEVVM2LW0tbzFTbzlycWs4RDUxUVBMVW1OdVEwaElEMVltTUE?oc=5
+  7. 私にとってのパーソルらしさ──PERSOL Group Awards受賞者が語る～Technology SBU～ - Touch! PERSOL
+     https://news.google.com/rss/articles/CBMiXEFVX3lxTFA4dEQ4eGR5cWFWRTdGRkFrTFZveEZ1a2FoZ3RfQmxHaktXd2hrSzJHeTRCZFJpVXNsd25KRHdublZvbXo0UW1lZkZEdDNMaG1zTEs2eEVZY25OVWlw?oc=5
+  8. 米ナスダック総合指数が0.38%安で始まる、メモリー半導体セクターが下落を主導、Micron Technologyが8%急落 - BigGo ファイナンス
+     https://news.google.com/rss/articles/CBMidEFVX3lxTE52c0czUXR5UFpsT2V3blNsaXdoLTZNdmZlMlZ4RmZ4QzZJVTgwR2J3N3ZUU2lqTTdHcG9xdEMxUWJPSlhEckVCM1ZQV1Y4U01ZNlZkUHNmbmZselRhcXpadHl2cU1BMHg1RUdlRGNWWXpnYlhR?oc=5
+  9. FrontriaとAI4People、信頼できるAIのためのアライアンス・パートナーシップを締結 - Fujitsu Global
+     https://news.google.com/rss/articles/CBMimAFBVV95cUxNQmhqMHFmRWt1ZHNmb2dfREhuTmFCb3oyVUM3X2h3cjl2cGhkOTE5TlRkdnlqVTAyX2NuNkR2ZU81WUNVRkZ3NzhLdTBOc1FCMUptel9lOURjR01OU29JRWdVeHZhNXBKRjh2ZWRRNHY1YmpmZVpkc0R6RjRQRkhZMV84SHE4UFM1NG81cnpVZDR3WVdqbDBXRw?oc=5
+  10. アングル：ＡＩが難問を次々突破、数学界に激震と不安 問われる「考える意味」と人間の役割 - Reuters
+     https://news.google.com/rss/articles/CBMijgFBVV95cUxQV0h3Zmh4M01uNHZ6MUx1Nm81aEFXYXE3TlRiUEtZalJfZ3pXZFFvZVFNampNT2tGWWE4Q2dCeTkweVNMZE5yV1FDNWhsSTh2aXBZNFlSYWkwNGFteUxXVnFvZk9IdlUxRWI0blVjdWhKUXN2aU1aT1JORTBtTURGUlNJV0FHT2tHRWJlOGF3?oc=5
+
+【Google News (Business)】
+  1. TikTok for Business、US越境モデルを提供 日本法人のまま米国のTikTok Shop出店可能に（日本ネット経済新聞） - Yahoo!ニュース
+     https://news.google.com/rss/articles/CBMif0FVX3lxTE5YZkRPLVRCQlJBRktvRmQydS1sVHBJajYtbzJoVjBWcHF5ZjFMalRscmFPTml2anZFTkJPTXptTGNBN0tRVmhIUHQ1Q0lkeUhJTnBrdXlQNEJDVE1EV1JyemRYVUZkbDVOaW5QbTA4d2RkQ0xZMzVNWnBteWpPN00?oc=5
+  2. 渋澤健氏 「論語と算盤」が今でも経営者にとって大事な理由 - 日経ビジネス電子版
+     https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1TTXpsSm1DS0dLTDhDQmNFc0hSaVpKdXpyQkJmZnIyd01PcktNN0F1enFyV01KRW9yLXJkWDFLS3lIZDhhZXBhdUE2UXV2UGpaMzlCQm1TSktPVU1jRlJfc0FWWGRtdlU?oc=5
+  3. AIで仕事が速くなると、困る会社がある。AWSが突きつける日本企業への問い - Business Insider Japan
+     https://news.google.com/rss/articles/CBMigAFBVV95cUxNc0JRYUVDT1FFWTgzWTR4OXdpYmd6NjFKUTVJX18xWWVvX1g2ZFFNMUdNSjZJUWY0cUQxWlRTNzNCdW5Lb0lPMWNyenAtTTJiYk96MjlNazQ2bGRycERFeG9rVzd0T245QkhEQnREYXU2eUdHWl9lYlpDbGVsazk2YQ?oc=5
+  4. デロイト「豊洲」新オフィスに注力も「出社回帰ではない」――では、何が目的？（1/3 ページ） - ITmedia
+     https://news.google.com/rss/articles/CBMickFVX3lxTE03c2hVV295U1VYd2ExLU5sVGI3MkEtSWg1NW1KUFdVdFdpTWhfVk51OTBZZDUyWS12d2NnNXJrNUNPM1RjNGdnZzNpQXlzTkk4Y2g0NTdxVExxdnRDeGdYTFRJd202R2QyU2h4bmxUdmZwQQ?oc=5
+  5. 株式会社フラッグ、「TikTok for Business Agency Connect 2026」にて「Scaled Growth Agency Brand Excellence」部門に選出 - RBB TODAY
+     https://news.google.com/rss/articles/CBMieEFVX3lxTE1JcUlYTzBuUVM1NUl6RHhKZGV6NnYwVFl2MnptQ0NDWnNObmk2cGF2UDNJZ21qd0hRNUgzQVlCVUoxaElfMWdhemo2cXhCT3huV0NpaHZ5OUI3RlFndkstWVNwWFNDYk1FNlNDekhzUzN0NEh0MjIyTA?oc=5
+  6. ダークトレース、在日英国商業会議所（BCCJ）主催「British Business Awards 2026」にて「Digital, Technology & Innovation」賞を受賞 - Excite エキサイト
+     https://news.google.com/rss/articles/CBMidEFVX3lxTE5kWl8zT2RLZTduRjd1WTdrZzRoWm9HZ08wSzA1ZlFwYW5EeGtLMTc3N09MR0Z4TGNHdkRmaTROWWRPZlB0QWdxcW1HSzNLeHNYSkswOWlVOWVkLUZ2b3pvTE5FQ2VxMUpRUWdYYjBKMG5lRU0t?oc=5
+  7. TikTok for Business、日本法人のまま米国のTikTok Shopに出店できるUS越境モデルを提供開始 - AERA DIGITAL
+     https://news.google.com/rss/articles/CBMiUEFVX3lxTE9qYjBiTlIzbDRnb1J1a0N5QXl6eUNGVk00Vk12eW5FamprTHBKTjhoakN4cEtJUUYzYmExUUhCSkMtYlJqcGkzWUlMWkt2MVJj?oc=5
+  8. OpenAI、Macを音声とテキストで操作する「Skydive」 作業中に指示を変更可能、ProとBusiness Premiumに提供 - Ledge.ai
+     https://news.google.com/rss/articles/CBMiUkFVX3lxTE5oTmN1YW5pejMzbVp3MEFiRGZ4U25ITmtOQVRYZ2UxNWEtY25udEc2T0NPbmFTYnZ6cGJVSFc0VUJPd0kxdTZwYVl6bU9LYWlQM0E?oc=5
+  9. マルチバンク・グループ創業者のナセル・タヘル氏、中東のトップ・ビジネス・インフルエンサー50人に選出 - 時事ドットコム
+     https://news.google.com/rss/articles/CBMiY0FVX3lxTE1iSWY1RWFVaTVPaXBVTld2MUNQdnl4aUZEcmFKOTNmQVNqZXFZSm1JNFZNMGhza0JXcjB3ZHJPaTl5RDB2aVpzZ3RZNmFsOW9KUlhleEFPVV9aN1JSTUZxRWN6OA?oc=5
+  10. NTN、ERP刷新にあわせてデータ基盤を整備--「SAP Business Data Cloud」に移行 - ZDNET Japan
+     https://news.google.com/rss/articles/CBMiU0FVX3lxTE9FM3NXY0l5THlIbDZoczlmS1QtREdIc3NoMEhKNldja1RPeDBZMXBScFRlZmFRckdGcmhNYXo1Rzk4VXN4b1loODl4OHE0NG5rMjFJ?oc=5
+
+【Reddit / technology】
+  （取得できませんでした）
+
+【Reddit / business】
+  （取得できませんでした）
